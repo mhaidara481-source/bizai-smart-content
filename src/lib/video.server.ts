@@ -65,7 +65,12 @@ async function currentPlan(admin: SupabaseAdmin, userId: string) {
   return sub && sub.status === "active" && sub.plan ? sub.plan : (profile?.plan ?? "free");
 }
 
-async function readUsage(admin: SupabaseAdmin, userId: string) {
+// Plan gratuit : quota "à vie" (toutes périodes cumulées). Plans payants : quota mensuel.
+async function readUsage(admin: SupabaseAdmin, userId: string, lifetime = false) {
+  if (lifetime) {
+    const { data } = await admin.from("video_usage").select("videos_used").eq("user_id", userId);
+    return (data ?? []).reduce((sum, row) => sum + (row.videos_used ?? 0), 0);
+  }
   const { data } = await admin
     .from("video_usage")
     .select("videos_used")
@@ -73,6 +78,12 @@ async function readUsage(admin: SupabaseAdmin, userId: string) {
     .eq("period_start", periodStart())
     .maybeSingle();
   return data?.videos_used ?? 0;
+}
+
+/** Ajoute delta au compteur de la période en cours. */
+async function adjustUsage(admin: SupabaseAdmin, userId: string, delta: number) {
+  const current = await readUsage(admin, userId);
+  await writeUsage(admin, userId, current + delta);
 }
 
 async function writeUsage(admin: SupabaseAdmin, userId: string, used: number) {
@@ -88,7 +99,7 @@ async function writeUsage(admin: SupabaseAdmin, userId: string, used: number) {
 export async function getVideoQuota(admin: SupabaseAdmin, userId: string) {
   const plan = await currentPlan(admin, userId);
   const limit = videoLimitFor(plan);
-  const used = await readUsage(admin, userId);
+  const used = await readUsage(admin, userId, plan === "free");
   return { plan, limit, used, remaining: Math.max(limit - used, 0) };
 }
 
@@ -122,7 +133,7 @@ export async function startVideo(
   }
 
   // Réserve la vidéo tout de suite pour éviter tout dépassement en parallèle.
-  await writeUsage(admin, userId, quota.used + 1);
+  await adjustUsage(admin, userId, 1);
 
   try {
     // gen4_turbo part d'une image : on génère d'abord une image clé du sujet.
@@ -164,7 +175,7 @@ export async function startVideo(
 
     return { jobId: job.id, status: "pending", url: null, demo: false, error: null, remaining: quota.remaining - 1 };
   } catch (err) {
-    await writeUsage(admin, userId, quota.used); // rembourse
+    await adjustUsage(admin, userId, -1); // rembourse
     throw err;
   }
 }
@@ -211,7 +222,7 @@ export async function checkVideo(
     const message = "La génération vidéo a échoué. Ta vidéo n'a pas été décomptée, réessaie.";
     console.error("[runway] task failed", task.failure);
     await admin.from("video_jobs").update({ status: "failed", error: message }).eq("id", jobId);
-    await writeUsage(admin, userId, quota.used - 1);
+    await adjustUsage(admin, userId, -1);
     return { ...base, remaining: quota.remaining + 1, status: "failed", url: null, error: message };
   }
 

@@ -20,8 +20,8 @@ export const PLANS: Plan[] = [
   {
     id: "starter",
     name: "Starter",
-    price: 19,
-    priceLabel: "19€",
+    price: 9,
+    priceLabel: "9€",
     generations: 100,
     teamMembers: 1,
     tagline: "Pour démarrer une communication régulière.",
@@ -140,7 +140,7 @@ export const PLAN_COMPARISON: Array<{ label: string; values: Record<string, stri
 
 /** Quota mensuel de vidéos, séparé du quota de générations. */
 export const VIDEO_LIMITS: Record<string, number> = {
-  free: 0,
+  free: 1,
   starter: 3,
   pro: 10,
   business: 30,

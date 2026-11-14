@@ -32,7 +32,7 @@ function CGV() {
         <h2>1. Offres et tarifs</h2>
         <p>
           BizAI propose deux formules d'abonnement mensuel, sans engagement de
-          durée : STARTER 19€/mois (100 générations/mois), PRO 39€/mois (500
+          durée : STARTER 9€/mois (100 générations/mois), PRO 39€/mois (500
           générations/mois). Les prix sont indiqués en euros. TVA non
           applicable, art. 293 B du CGI (franchise en base).
         </p>

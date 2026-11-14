@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_authenticated/abonnement")({
       { property: "og:title", content: "Abonnement — BizAI" },
       {
         property: "og:description",
-        content: "Starter 19€, Pro 39€ ou Business 79€ par mois.",
+        content: "Starter 9€, Pro 39€ ou Business 79€ par mois.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

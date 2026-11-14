@@ -35,9 +35,9 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: "BizAI — Crée ton contenu marketing avec l'IA",
+      title: "BizAI — Posts Instagram et réponses aux avis pour restaurants",
       description:
-        "BizAI aide les petites entreprises à créer leurs publications, répondre à leurs clients et planifier leur contenu.",
+        "Tes posts Instagram et tes réponses aux avis Google prêts en 30 secondes, pensés pour les restaurants.",
       path: "/",
       image: "https://bizai-smart-content.lovable.app/og-bizai.jpg",
     }),
@@ -65,6 +65,19 @@ const benefits = [
     title: "Moins cher qu'une agence",
     text: "Le prix d'un abonnement, pas d'un prestataire mensuel.",
   },
+];
+
+const demoPost = [
+  { label: "ACCROCHE", text: "Une pause midi gourmande et sans chichi, ça vous dit ? 🍽️" },
+  {
+    label: "TEXTE DU POST",
+    text: "On a une super nouvelle pour égayer vos déjeuners de la semaine ! Venez découvrir notre toute nouvelle formule midi à 14€ seulement. Au menu : des plats réconfortants cuisinés avec amour et notre délicieux dessert maison pour terminer sur une touche bien sucrée. Que ce soit pour un break rapide entre deux réunions ou un moment convivial entre collègues, on vous accueille avec grand plaisir.",
+  },
+  {
+    label: "APPEL À L'ACTION",
+    text: "Envie de tester ? Réservez votre table en quelques clics via le lien en bio ou contactez-nous en message privé !",
+  },
+  { label: "HASHTAGS", text: "#restaurant #formulemidi #pausemidi #dejeuner #dessertmaison #faitmaison #bonplanfood #instafood" },
 ];
 
 const steps = [
@@ -196,15 +209,15 @@ function Landing() {
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-8 md:py-16 lg:gap-12 lg:py-20">
           <div className="min-w-0 animate-fade-in-up text-center md:text-left">
             <Badge variant="secondary" className="mb-6 rounded-full px-3 py-1 text-xs font-semibold">
-              Assistant IA pour les petites entreprises
+              Assistant IA pour les restaurants
             </Badge>
             <h1 className="text-4xl font-extrabold leading-[1.08] sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl">
-              Crée ton contenu marketing avec l'IA en{" "}
-              <span className="text-gradient-hero">quelques secondes.</span>
+              Tes posts Instagram et tes réponses aux avis Google,{" "}
+              <span className="text-gradient-hero">prêts en 30 secondes.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg md:mx-0">
-              Publications, visuels, vidéos et calendrier : transforme une idée en contenu prêt à
-              publier, sans perdre ta journée.
+              Pour les restaurants, brasseries, pizzerias, kebabs et boulangeries : tu tapes ton
+              idée, BizAI écrit ton post et répond à tes clients. Toi, tu restes en cuisine.
             </p>
             <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row md:items-start">
               <Button asChild size="lg" className="w-full rounded-full px-7 shadow-lift sm:w-auto">
@@ -253,10 +266,43 @@ function Landing() {
         <div className="relative mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-7 gap-y-3 px-5 pb-8 pt-3 text-xs font-semibold text-muted-foreground md:justify-start md:pt-0">
           <span className="text-foreground">Pensé pour</span>
           <span>Restaurants</span>
-          <span>Salons</span>
-          <span>Garages</span>
-          <span>Boutiques</span>
-          <span>Artisans</span>
+          <span>Brasseries</span>
+          <span>Pizzerias</span>
+          <span>Boulangeries</span>
+          <span className="font-normal">Marche aussi pour salons, garages, boutiques et artisans</span>
+        </div>
+      </section>
+
+      {/* Démo réelle */}
+      <section className="bg-background py-14 sm:py-16">
+        <div className="mx-auto w-full max-w-3xl px-5">
+          <div data-reveal className="text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">Regarde ce que BizAI génère</h2>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Exemple de génération · Restaurant · Instagram · Ton amical
+            </p>
+          </div>
+          <p data-reveal className="mt-8 rounded-2xl bg-muted px-4 py-3 text-sm">
+            <span className="font-semibold">Sujet saisi :</span> Nouvelle formule déjeuner à 14€ avec dessert maison
+          </p>
+          <Card data-reveal className="mt-4 rounded-3xl border-border/70 shadow-lift">
+            <CardContent className="space-y-5 p-5 sm:p-7">
+              {demoPost.map((b) => (
+                <div key={b.label}>
+                  <p className="text-xs font-bold tracking-wider text-primary">{b.label}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed sm:text-base">{b.text}</p>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+          <div className="mt-8 flex justify-center">
+            <Button asChild size="lg" className="w-full rounded-full px-7 shadow-lift sm:w-auto">
+              <Link to="/inscription">
+                Essaie avec ton restaurant
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 
