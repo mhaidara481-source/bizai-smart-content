@@ -5,6 +5,8 @@ import {
   CalendarDays,
   Check,
   Clock,
+  Image as ImageIcon,
+  Video,
   Lightbulb,
   MessageSquareQuote,
   PenLine,
@@ -119,6 +121,16 @@ const features = [
     title: "Calendrier marketing",
     text: "Vois ton mois d'un coup d'œil et planifie tes temps forts sans rien oublier.",
   },
+  {
+    icon: ImageIcon,
+    title: "Créateur d'images",
+    text: "Un visuel pour ton plat du jour ou ta promo, créé à partir d'une simple description.",
+  },
+  {
+    icon: Video,
+    title: "Créateur de vidéos",
+    text: "De courtes vidéos pour mettre en avant tes offres sur les réseaux.",
+  },
 ];
 
 const plans = PLANS.map((plan) => ({
@@ -141,7 +153,7 @@ const faq = [
   },
   {
     q: "Qu'est-ce qu'une génération ?",
-    a: "Chaque texte créé compte pour une génération : une publication, une réponse à un avis ou une série d'idées.",
+    a: "Chaque texte ou image créé compte pour une génération : une publication, une réponse à un avis, une série d'idées ou un visuel. Les vidéos ont leur propre quota.",
   },
   {
     q: "Puis-je changer de plan ou arrêter ?",
@@ -233,7 +245,7 @@ function Landing() {
               </Button>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
-              Sans engagement · Prêt à utiliser en 2 minutes
+              Gratuit : 5 textes ou images par mois + 1 vidéo offerte · Sans carte bancaire
             </p>
           </div>
 
@@ -384,7 +396,7 @@ function Landing() {
       <section id="fonctionnalites" className="relative overflow-hidden bg-wash-faint py-14 sm:py-16">
         <div className="section-drift pointer-events-none absolute -right-28 top-1/3 h-24 w-72 rotate-12 rounded-[3rem] border border-primary/10 bg-primary-soft/30" />
         <div className="mx-auto w-full max-w-6xl px-5">
-          <h2 data-reveal className="text-center text-3xl font-bold sm:text-4xl">Quatre outils, un seul espace</h2>
+          <h2 data-reveal className="text-center text-3xl font-bold sm:text-4xl">Six outils, un seul espace</h2>
           <p data-reveal className="mx-auto mt-3 max-w-xl text-center text-muted-foreground">
             Tout ce qu'il te faut pour publier, répondre et planifier.
           </p>
@@ -468,7 +480,7 @@ function Landing() {
         <div className="mx-auto w-full max-w-6xl px-5">
           <h2 data-reveal className="text-center text-3xl font-bold text-primary-foreground sm:text-4xl">Des tarifs simples</h2>
           <p data-reveal className="mx-auto mt-3 max-w-xl text-center text-sm text-primary-foreground/80 sm:text-base">
-            Choisis le volume qui correspond à ton rythme de publication.
+            Choisis le volume qui correspond à ton rythme de publication. Gratuit : 5 textes ou images par mois + 1 vidéo offerte.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {plans.map((plan, index) => (
@@ -483,7 +495,7 @@ function Landing() {
                 }
               >
                 {plan.highlight ? (
-                  <Badge className="absolute -top-3 left-6 rounded-full">Le plus choisi</Badge>
+                  <Badge className="absolute -top-3 left-6 rounded-full">Recommandé</Badge>
                 ) : null}
                 <CardHeader>
                   <CardTitle className="text-sm font-bold tracking-widest text-muted-foreground">

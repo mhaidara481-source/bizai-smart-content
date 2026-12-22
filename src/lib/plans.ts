@@ -8,7 +8,6 @@ export type Plan = {
   price: number;
   priceLabel: string;
   generations: number;
-  teamMembers: number;
   tagline: string;
   highlight?: boolean;
   features: string[];
@@ -23,14 +22,13 @@ export const PLANS: Plan[] = [
     price: 9,
     priceLabel: "9€",
     generations: 100,
-    teamMembers: 1,
     tagline: "Pour démarrer une communication régulière.",
     whopPlanKey: null,
     features: [
       "100 générations par mois",
       "Générateur de posts et réponses aux avis",
       "Idées de contenu",
-      "1 utilisateur",
+      "3 vidéos par mois",
       "Support email",
     ],
   },
@@ -40,15 +38,14 @@ export const PLANS: Plan[] = [
     price: 39,
     priceLabel: "39€",
     generations: 500,
-    teamMembers: 3,
     tagline: "Le choix des commerces qui publient chaque semaine.",
     highlight: true,
     whopPlanKey: null,
     features: [
       "500 générations par mois",
-      "Les 4 outils IA",
+      "Posts, avis, idées et images",
       "Calendrier marketing 30 jours",
-      "3 utilisateurs",
+      "10 vidéos par mois",
       "Support prioritaire",
     ],
   },
@@ -58,14 +55,13 @@ export const PLANS: Plan[] = [
     price: 79,
     priceLabel: "79€",
     generations: 1500,
-    teamMembers: 10,
-    tagline: "Pour plusieurs établissements ou une petite équipe.",
+    tagline: "Pour les commerces qui publient beaucoup.",
     whopPlanKey: null,
     features: [
       "1 500 générations par mois",
-      "Les 4 outils IA",
+      "Posts, avis, idées et images",
       "Calendrier marketing 30 jours",
-      "10 utilisateurs",
+      "30 vidéos par mois",
       "Support prioritaire et accompagnement",
     ],
   },
@@ -83,13 +79,6 @@ export const PLAN_LABELS: Record<string, string> = {
   starter: "Starter",
   pro: "Pro",
   business: "Business",
-};
-
-export const TEAM_MEMBERS: Record<string, number> = {
-  free: 1,
-  starter: 1,
-  pro: 3,
-  business: 10,
 };
 
 export const PAID_PLAN_IDS = ["starter", "pro", "business"] as const;
@@ -127,10 +116,6 @@ export const PLAN_COMPARISON: Array<{ label: string; values: Record<string, stri
   {
     label: "Vidéos par mois",
     values: { starter: "3", pro: "10", business: "30" },
-  },
-  {
-    label: "Utilisateurs",
-    values: { starter: "1", pro: "3", business: "10" },
   },
   {
     label: "Support",

@@ -18,7 +18,6 @@ import {
   PLANS,
   PLAN_COMPARISON,
   PLAN_LABELS,
-  TEAM_MEMBERS,
   isPaidPlan,
   planLimitFor,
   type PlanId,
@@ -127,9 +126,7 @@ function SubscriptionPage() {
                     {hasPaidPlan ? PLAN_LABELS[activePlan] : "Aucun abonnement"}
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {used} / {limit} générations utilisées ce mois-ci ·{" "}
-                    {TEAM_MEMBERS[activePlan] ?? 1} utilisateur
-                    {(TEAM_MEMBERS[activePlan] ?? 1) > 1 ? "s" : ""}
+                    {used} / {limit} générations utilisées ce mois-ci
                   </p>
                 </div>
                 <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
@@ -173,7 +170,7 @@ function SubscriptionPage() {
               }
             >
               {plan.highlight ? (
-                <Badge className="absolute -top-3 left-6 rounded-full">Le plus choisi</Badge>
+                <Badge className="absolute -top-3 left-6 rounded-full">Recommandé</Badge>
               ) : null}
               <CardContent className="flex flex-col pt-8 pb-8">
                 <div className="flex items-center justify-between">
